@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Озон Фармацевтика - О компании</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+
+        /* Фиксированное меню слева на всю высоту экрана (вариант 2) */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #0b3b3f 0%, #0a2e32 100%);
+            color: white;
+            padding-top: 30px;
+            overflow-y: auto;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background-color: #1e6f5c;
+            border-left-color: #f4d03f;
+            padding-left: 25px;
+        }
+
+        .sidebar a.active {
+            background-color: #1e6f5c;
+            border-left-color: #f4d03f;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        .to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #0b3b3f;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 28px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background 0.2s;
+            z-index: 99;
+        }
+
+        .to-top:hover {
+            background-color: #f4d03f;
+            color: #0b3b3f;
+        }
+
+        .company-section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            max-width: 200px;
+            margin: 0 auto 20px auto;
+            display: block;
+        }
+
+        /* Стили для карточек руководителей */
+        .leaders-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .leader-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .leader-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #0b3b3f;
+        }
+
+        .leader-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0b3b3f;
+            margin-bottom: 5px;
+        }
+
+        .leader-position {
+            font-size: 14px;
+            color: #1e6f5c;
+            font-style: italic;
+        }
+
+        img {
+            max-width: 40%;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        h1 {
+            color: #0b3b3f;
+            margin-bottom: 25px;
+        }
+        h2 {
+            color: #0b3b3f;
+            margin-bottom: 15px;
+            margin-top: 5px;
+        }
+        h3 {
+            color: #0b3b3f;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <a href="index.html" class="active">О компании</a>
+    <a href="news.html">Новости</a>
+    <a href="currency.html">Курс валют</a>
+    <a href="contacts.html">Контактные данные</a>
+    <a href="video.html">Видео</a>
+</div>
+
+<div class="main-content">
+    <h1>О компании "Озон Фармацевтика" (OZPH)</h1>
+    
+    <div class="company-section">
+        <img src="Логотип_компании_«Озон_Фармацевтика».svg" alt="Логотип Озон Фармацевтика" class="logo">
+        <p><strong>Озон Фармацевтика</strong> — российская инновационная фармацевтическая компания, специализирующаяся на разработке и производстве <u>дженериков</u> и <em>жизненно важных лекарств</em>. Компания основана в <b>2001 году</b> в Самарской области.</p>
+    </div>
+
+    <div class="company-section">
+        <h2>Направления деятельности</h2>
+        <ul>
+            <li>Производство рецептурных и безрецептурных препаратов;</li>
+            <li>Разработка лекарственных средств в области кардиологии, неврологии, антибиотиков;</li>
+            <li>Экспорт продукции в страны СНГ, Азии и Африки.</li>
+        </ul>
+        <img src="ozon-virtualnyj-tur.png" alt="Производство компании">
+    </div>
+
+    <div class="company-section">
+        <h2>История и достижения</h2>
+        <p><i>2001 год</i> — создание предприятия.</p>
+        <p><b>2010 год</b> — запуск собственного R&D-центра.</p>
+        <p><u>2020 год</u> — компания вошла в топ-10 российских фармпроизводителей.</p>
+        <p><strong>2025 год</strong> — расширение линейки онкопрепаратов.</p>
+        <img src="history.jpg" alt="История компании">
+    </div>
+
+    <div class="company-section">
+        <h3>Основатели и руководство</h3>
+        <div class="leaders-container">
+            <!-- Карточка основателя -->
+            <div class="leader-card">
+                <img src="alexenko.jpg" alt="Основатель компании" class="leader-photo">
+                <div class="leader-name">Алексенко Павел Владимирович</div>
+                <div class="leader-position">Основатель компании</div>
+            </div>
+            
+            <!-- Карточка генерального директора -->
+            <div class="leader-card">
+                <img src="minakov.jpg" alt="Генеральный директор" class="leader-photo">
+                <div class="leader-name">Минаков Олег Эдуардович</div>
+                <div class="leader-position">Генеральный директор</div>
+            </div>
+        </div>
+        <p>Штат сотрудников превышает 3500 человек. Компания постоянно расширяет портфель, а в 2023 году запустила производство <strong>инновационного антибиотика</strong> нового поколения.</p>
+        <p>Подробнее на официальном сайте: <a href="https://ozonpharm.ru/" target="_blank">ozonpharm.ru</a></p>
+    </div>
+
+    <div class="company-section">
+        <p>Ключевой принцип: доступность качественной медицины для каждого. Компания активно участвует в программе <u>"Импортозамещение в фармацевтике"</u>.</p>
+    </div>
+
+    <footer>© Озон Фармацевтика (OZPH) — здоровье рядом.</footer>
+</div>
+
+<a href="#" class="to-top" id="toTopBtn">↑</a>
+
+<script>
+    const toTop = document.getElementById('toTopBtn');
+    if(toTop) {
+        toTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    }
+</script>
+
+</body>
+</html>

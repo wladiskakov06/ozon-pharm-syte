@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Озон Фармацевтика - Новости</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #0b3b3f 0%, #0a2e32 100%);
+            color: white;
+            padding-top: 30px;
+            overflow-y: auto;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background-color: #1e6f5c;
+            border-left-color: #f4d03f;
+            padding-left: 25px;
+        }
+
+        .sidebar a.active {
+            background-color: #1e6f5c;
+            border-left-color: #f4d03f;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border-left: 5px solid #0b3b3f;
+        }
+
+        .news-date {
+            color: #1e6f5c;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #0b3b3f;
+        }
+
+        .news-preview {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .btn-show {
+            background-color: #0b3b3f;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-show:hover {
+            background-color: #f4d03f;
+            color: #0b3b3f;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 16px;
+            padding: 25px;
+            position: relative;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #0b3b3f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <a href="index.html">О компании</a>
+    <a href="news.html" class="active">Новости</a>
+    <a href="currency.html">Курс валют</a>
+    <a href="contacts.html">Контактные данные</a>
+    <a href="video.html">Видео</a>
+</div>
+
+<div class="main-content">
+    <h1>Новости компании</h1>
+    <div class="news-grid" id="newsContainer"></div>
+</div>
+
+<div id="newsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalFullText"></p>
+    </div>
+</div>
+
+<script>
+    const newsData = [
+        {date: "01.03.2025", title: "Расширение производства в Самаре", full: "Запущена новая линия по производству антибиотиков. Мощность увеличена на 40%. Инвестиции в проект составили 1.2 млрд рублей."},
+        {date: "15.02.2025", title: "Регистрация препарата от гипертонии", full: "Озон Фармацевтика получила регистрационное удостоверение на инновационный препарат от гипертонии. Выпуск планируется начать в апреле 2025 года."},
+        {date: "10.02.2025", title: "Экспорт в Казахстан вырос на 25%", full: "Укрепление партнёрств с аптечными сетями в Алматы и Нур-Султане. Компания планирует открыть представительство в Казахстане."},
+        {date: "28.01.2025", title: "Новый R&D центр в Томске", full: "Инвестиции в разработку новых молекул превысили 500 млн рублей. Центр будет заниматься разработкой препаратов для лечения онкологии."},
+        {date: "20.01.2025", title: "Премия Лучший дженерик", full: "Препарат Озонорм признан лучшим дженериком года на фармацевтической премии России."},
+        {date: "05.01.2025", title: "Участие в форуме ФармМед", full: "Компания представила стратегию развития до 2030 года. Основные направления: онкология, неврология и кардиология."},
+        {date: "20.12.2024", title: "Итоги года: рекордная выручка", full: "Выручка OZPH превысила 35 млрд рублей. Рост по сравнению с прошлым годом составил 18%."},
+        {date: "05.12.2024", title: "Совместный проект с НГТУ", full: "Студенты-биотехнологи привлечены к стажировкам на производстве. Проект направлен на подготовку кадров для фармацевтики."},
+        {date: "18.11.2024", title: "Новый препарат от мигрени", full: "Выпущен первый в РФ дженерик ризатриптана. Препарат уже поступил в аптеки."},
+        {date: "01.11.2024", title: "Социальная акция", full: "Бесплатная раздача лекарств в аптеках сети Здоровье. Акция приурочена ко Дню народного единства."}
+    ];
+
+    function renderNews() {
+        const container = document.getElementById('newsContainer');
+        if (!container) return;
+        
+        newsData.forEach(news => {
+            const card = document.createElement('div');
+            card.className = 'news-card';
+            const previewText = news.full.substring(0, 80) + (news.full.length > 80 ? '...' : '');
+            card.innerHTML = '<div class="news-date">' + news.date + '</div>' +
+                            '<div class="news-title">' + news.title + '</div>' +
+                            '<div class="news-preview">' + previewText + '</div>' +
+                            '<button class="btn-show" onclick="showFullNews(\'' + news.title.replace(/'/g, "\\'") + '\', \'' + news.full.replace(/'/g, "\\'") + '\')">Показать полностью</button>';
+            container.appendChild(card);
+        });
+    }
+
+    const modal = document.getElementById('newsModal');
+    
+    window.showFullNews = function(title, fullText) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalFullText').innerText = fullText;
+        modal.style.display = 'flex';
+    };
+
+    const closeBtn = document.querySelector('.close-modal');
+    if (closeBtn) {
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        };
+    }
+
+    window.onclick = function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+
+    renderNews();
+</script>
+
+</body>
+</html>

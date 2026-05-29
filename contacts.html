@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Озон Фармацевтика - Контакты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #0b3b3f 0%, #0a2e32 100%);
+            color: white;
+            padding-top: 30px;
+            overflow-y: auto;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background-color: #1e6f5c;
+            border-left-color: #f4d03f;
+            padding-left: 25px;
+        }
+
+        .sidebar a.active {
+            background-color: #1e6f5c;
+            border-left-color: #f4d03f;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        .contacts-section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            color: #0b3b3f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <a href="index.html">О компании</a>
+    <a href="news.html">Новости</a>
+    <a href="currency.html">Курс валют</a>
+    <a href="contacts.html" class="active">Контактные данные</a>
+    <a href="video.html">Видео</a>
+</div>
+
+<div class="main-content">
+    <h1>Контактные данные</h1>
+    
+    <div class="contacts-section">
+        <h2>Главный офис</h2>
+        <div class="contact-item">
+            <p><strong>Адрес:</strong> 443001, Россия, г. Самара, ул. Ново-Садовая, 106</p>
+            <p><strong>Телефон:</strong> +7 (846) 123-45-67</p>
+            <p><strong>Факс:</strong> +7 (846) 123-45-68</p>
+            <p><strong>Email:</strong> info@ozonpharm.ru</p>
+        </div>
+    </div>
+
+    <div class="contacts-section">
+        <h2>Отдел по работе с клиентами</h2>
+        <div class="contact-item">
+            <p><strong>Телефон:</strong> 8-800-555-35-35 (звонок по России бесплатный)</p>
+            <p><strong>Email:</strong> sales@ozonpharm.ru</p>
+            <p><strong>Часы работы:</strong> Пн-Пт с 9:00 до 18:00</p>
+        </div>
+    </div>
+
+    <div class="contacts-section">
+        <h2>Производственная площадка</h2>
+        <div class="contact-item">
+            <p><strong>Адрес:</strong> 446306, Самарская область, г. Отрадный, ул. Индустриальная, 12</p>
+            <p><strong>Телефон:</strong> +7 (84661) 2-33-44</p>
+        </div>
+    </div>
+
+    <div class="contacts-section">
+        <h2>Мы на карте (г. Самара, главный офис)</h2>
+        <iframe class="map-frame" 
+                src="https://yandex.ru/map-widget/v1/?ll=50.134584,53.216697&z=16&pt=50.134584,53.216697,pmrdl"
+                allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+</body>
+</html>
